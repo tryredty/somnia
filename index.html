@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Sonia ❤️ - Mes excuses</title>
+    <style>
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ff4e7b;
+            --secondary-color: #ff6b95;
+            --accent-color: #ffafbd;
+            --light-color: #fff5f7;
+            --text-color: #333;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            animation: fadeIn 2s ease-in-out;
+        }
+        
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        
+        .heart {
+            color: var(--primary-color);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* Sections */
+        section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: var(--shadow);
+            animation: slideUp 1s ease-out;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+        
+        .message {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        .message p {
+            margin-bottom: 15px;
+        }
+        
+        /* Jeu de mémoire */
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 15px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            color: var(--secondary-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .memory-card {
+            aspect-ratio: 1;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .memory-card-front {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+        }
+        
+        .memory-card-back {
+            background-color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Boutons */
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            margin: 5px;
+            width: 100%;
+            max-width: 250px;
+        }
+        
+        button:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Section musique */
+        .music-player {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 300px;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+        
+        .time-display {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Section d'excuses */
+        .apology {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .apology p {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .flowers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .flower {
+            font-size: clamp(2rem, 5vw, 40px);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .flower:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .flower:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Message de victoire */
+        .win-message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .win-content {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            animation: popIn 0.5s ease-out;
+        }
+        
+        .win-content h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Media Queries pour différents écrans */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            section {
+                padding: 20px;
+                margin: 10px 0;
+                border-radius: 15px;
+            }
+            
+            .memory-game {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+            
+            .game-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 5px;
+            }
+            
+            header {
+                padding: 20px 0;
+            }
+            
+            section {
+                padding: 15px;
+                border-radius: 12px;
+            }
+            
+            .memory-game {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+            }
+            
+            .memory-card-front, .memory-card-back {
+                font-size: 1.5rem;
+            }
+            
+            button {
+                padding: 10px 20px;
+                margin: 3px;
+            }
+            
+            .win-content {
+                padding: 20px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .memory-game {
+                gap: 12px;
+            }
+            
+            .memory-card-front, .memory-card-back {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Pour les très petits écrans */
+        @media (max-width: 350px) {
+            .memory-game {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Pour l'orientation paysage sur mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            header {
+                padding: 15px 0;
+            }
+            
+            section {
+                padding: 15px;
+                margin: 8px 0;
+            }
+            
+            .memory-game {
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pour <span class="heart">❤️</span> Sonia <span class="heart">❤️</span></h1>
+            <p class="subtitle">Un petit site pour m'excuser et te faire sourire</p>
+        </header>
+        
+        <section class="intro">
+            <h2>Mes excuses sincères</h2>
+            <div class="message">
+                <p>Chère Sonia,</p>
+                <p>Je sais que tu es fâchée contre moi parce que je ne t'ai pas envoyé de message hier. Je comprends tout à fait ta réaction, et je m'en veux énormément.</p>
+                <p>La vérité, c'est que je n'étais pas de très bonne humeur hier. Parfois, quand je me sens comme ça, je préfère ne pas écrire à personne pour éviter de dire des choses que je pourrais regretter plus tard.</p>
+                <p>Mais sache que si tu m'avais écrit, j'aurais répondu sans hésiter. Tu es importante pour moi, et je ne veux pas que cette situation nous éloigne.</p>
+                <p>J'espère que ce petit jeu et ce message te feront comprendre à quel point je tiens à toi et que je suis vraiment désolé.</p>
+            </div>
+        </section>
+        
+        <section class="games">
+            <h2>Un jeu de mémoire pour toi</h2>
+            <div class="game-container">
+                <div class="game-info">
+                    <div class="moves">Mouvements: <span id="moves">0</span></div>
+                    <div class="timer">Temps: <span id="timer">0</span>s</div>
+                </div>
+                <div class="memory-game" id="memory-game">
+                    <!-- Les cartes seront générées par JavaScript -->
+                </div>
+                <div class="controls">
+                    <button id="restart">Recommencer</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="music">
+            <h2>Une chanson pour toi</h2>
+            <div class="music-player">
+                <button id="play-song">🎵 Écouter la chanson 🎵</button>
+                <div class="player-controls" id="player-controls" style="display: none;">
+                    <button id="play-pause">⏸️ Pause</button>
+                    <button id="restart-song">🔄 Recommencer</button>
+                </div>
+                <div class="progress-container" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="time-display" id="time-display">0:00 / 0:00</div>
+            </div>
+            <audio id="song" preload="metadata">
+                <!-- REMPLACE LE FICHIER CI-DESSOUS PAR TA MUSIQUE -->
+                <source src="chanson.m4a" type="audio/mp4">
+                <source src="chanson.mp3" type="audio/mpeg">
+                Votre navigateur ne supporte pas l'élément audio.
+            </audio>
+        </section>
+        
+        <section class="apology">
+            <h2>Je tiens vraiment à toi</h2>
+            <p>Je suis vraiment désolé de t'avoir blessée, Sonia.</p>
+            <p>Je ne voulais pas que tu penses que je t'ignorais ou que tu n'étais pas importante pour moi.</p>
+            <p>La prochaine fois que je me sentirai comme ça, je te le dirai directement pour éviter tout malentendu.</p>
+            <p>J'espère que tu pourras me pardonner.</p>
+            <div class="flowers">
+                <div class="flower">🌹</div>
+                <div class="flower">🌷</div>
+                <div class="flower">🌸</div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Avec tout mon affection ❤️</p>
+        </footer>
+    </div>
+
+    <div class="win-message" id="win-message">
+        <div class="win-content">
+            <h2>Félicitations Sonia ! 🎉</h2>
+            <p>Tu as gagné le jeu !</p>
+            <p>Comme tu as trouvé toutes les paires, j'espère que tu trouveras aussi en ton cœur de me pardonner.</p>
+            <p>Je tiens vraiment à toi ❤️</p>
+            <button id="close-win">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // Éléments du jeu
+        const memoryGame = document.getElementById('memory-game');
+        const movesDisplay = document.getElementById('moves');
+        const timerDisplay = document.getElementById('timer');
+        const restartButton = document.getElementById('restart');
+        const winMessage = document.getElementById('win-message');
+        const closeWinButton = document.getElementById('close-win');
+        
+        // Éléments audio
+        const song = document.getElementById('song');
+        const playSongButton = document.getElementById('play-song');
+        const playPauseButton = document.getElementById('play-pause');
+        const restartSongButton = document.getElementById('restart-song');
+        const playerControls = document.getElementById('player-controls');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const timeDisplay = document.getElementById('time-display');
+        
+        // Variables du jeu
+        let cards = [];
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+        let moves = 0;
+        let matchedPairs = 0;
+        let timer = 0;
+        let timerInterval;
+        
+        // Symboles pour les cartes (paires)
+        const cardSymbols = ['❤️', '🌸', '🌹', '🎀', '💌', '🎁'];
+        
+        // Initialisation du jeu
+        function initGame() {
+            // Réinitialiser les variables
+            moves = 0;
+            matchedPairs = 0;
+            timer = 0;
+            movesDisplay.textContent = moves;
+            timerDisplay.textContent = timer;
+            clearInterval(timerInterval);
+            
+            // Vider le plateau de jeu
+            memoryGame.innerHTML = '';
+            
+            // Créer les paires de cartes
+            const gameCards = [...cardSymbols, ...cardSymbols];
+            
+            // Mélanger les cartes
+            shuffleArray(gameCards);
+            
+            // Créer les éléments de carte
+            gameCards.forEach(symbol => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                
+                const cardInner = document.createElement('div');
+                cardInner.classList.add('memory-card-inner');
+                
+                const cardFront = document.createElement('div');
+                cardFront.classList.add('memory-card-front');
+                cardFront.textContent = '?';
+                
+                const cardBack = document.createElement('div');
+                cardBack.classList.add('memory-card-back');
+                cardBack.textContent = symbol;
+                
+                cardInner.appendChild(cardFront);
+                cardInner.appendChild(cardBack);
+                card.appendChild(cardInner);
+                
+                card.addEventListener('click', flipCard);
+                
+                memoryGame.appendChild(card);
+            });
+            
+            // Démarrer le timer
+            startTimer();
+        }
+        
+        // Mélanger un tableau (algorithme de Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // Retourner une carte
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+            
+            this.classList.add('flipped');
+            
+            if (!hasFlippedCard) {
+                // Première carte
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+            
+            // Deuxième carte
+            secondCard = this;
+            moves++;
+            movesDisplay.textContent = moves;
+            
+            checkForMatch();
+        }
+        
+        // Vérifier si les cartes correspondent
+        function checkForMatch() {
+            const isMatch = firstCard.querySelector('.memory-card-back').textContent === 
+                           secondCard.querySelector('.memory-card-back').textContent;
+            
+            if (isMatch) {
+                disableCards();
+                matchedPairs++;
+                
+                // Vérifier si le jeu est terminé
+                if (matchedPairs === cardSymbols.length) {
+                    setTimeout(endGame, 500);
+                }
+            } else {
+                unflipCards();
+            }
+        }
+        
+        // Désactiver les cartes correspondantes
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            
+            resetBoard();
+        }
+        
+        // Retourner les cartes si elles ne correspondent pas
+        function unflipCards() {
+            lockBoard = true;
+            
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                
+                resetBoard();
+            }, 1000);
+        }
+        
+        // Réinitialiser le plateau
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+        
+        // Démarrer le timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer++;
+                timerDisplay.textContent = timer;
+            }, 1000);
+        }
+        
+        // Terminer le jeu
+        function endGame() {
+            clearInterval(timerInterval);
+            winMessage.style.display = 'flex';
+            createConfetti();
+        }
+        
+        // Lecture de la chanson
+        playSongButton.addEventListener('click', function() {
+            song.play().then(() => {
+                playerControls.style.display = 'flex';
+                playSongButton.style.display = 'none';
+                createConfetti();
+            }).catch(error => {
+                console.error("Erreur de lecture:", error);
+                alert("Impossible de lire la musique. Vérifie que le fichier 'chanson.m4a' est bien présent dans le même dossier que cette page.");
+            });
+        });
+
+        // Contrôles de lecture
+        playPauseButton.addEventListener('click', function() {
+            if (song.paused) {
+                song.play();
+                playPauseButton.textContent = '⏸️ Pause';
+            } else {
+                song.pause();
+                playPauseButton.textContent = '▶️ Lecture';
+            }
+        });
+
+        restartSongButton.addEventListener('click', function() {
+            song.currentTime = 0;
+            song.play();
+            playPauseButton.textContent = '⏸️ Pause';
+        });
+
+        // Barre de progression
+        song.addEventListener('timeupdate', function() {
+            if (song.duration) {
+                const progress = (song.currentTime / song.duration) * 100;
+                progressBar.style.width = progress + '%';
+                
+                // Formatage du temps
+                const currentMinutes = Math.floor(song.currentTime / 60);
+                const currentSeconds = Math.floor(song.currentTime % 60);
+                const durationMinutes = Math.floor(song.duration / 60);
+                const durationSeconds = Math.floor(song.duration % 60);
+                
+                timeDisplay.textContent = 
+                    `${currentMinutes}:${currentSeconds < 10 ? '0' : ''}${currentSeconds} / ${durationMinutes}:${durationSeconds < 10 ? '0' : ''}${durationSeconds}`;
+            }
+        });
+
+        // Clic sur la barre de progression
+        progressContainer.addEventListener('click', function(e) {
+            if (song.duration) {
+                const clickX = e.offsetX;
+                const width = this.offsetWidth;
+                const clickTime = (clickX / width) * song.duration;
+                song.currentTime = clickTime;
+            }
+        });
+
+        // Quand la musique se termine
+        song.addEventListener('ended', function() {
+            playerControls.style.display = 'none';
+            playSongButton.style.display = 'block';
+            playPauseButton.textContent = '▶️ Lecture';
+        });
+
+        // Créer des confettis
+        function createConfetti() {
+            const colors = ['#ff6b95', '#ffafbd', '#ffc3a0', '#ff4e7b', '#ffffff'];
+            const confettiCount = 150;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = Math.random();
+                confetti.style.zIndex = '9999';
+                
+                document.body.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        // Événements
+        restartButton.addEventListener('click', initGame);
+        
+        closeWinButton.addEventListener('click', function() {
+            winMessage.style.display = 'none';
+        });
+        
+        // Animation supplémentaire pour le header
+        document.addEventListener('DOMContentLoaded', function() {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach((heart, index) => {
+                heart.style.animationDelay = (index * 0.5) + 's';
+            });
+            
+            // Initialiser le jeu
+            initGame();
+        });
+        
+        // Adapter la taille des cartes en fonction de l'écran
+        function adjustCardSize() {
+            const cards = document.querySelectorAll('.memory-card');
+            const gameContainer = document.querySelector('.memory-game');
+            if (gameContainer && cards.length > 0) {
+                const containerWidth = gameContainer.offsetWidth;
+                
+                // Calculer la taille des cartes en fonction de la largeur du conteneur
+                // et du nombre de colonnes
+                const columns = window.innerWidth < 480 ? 3 : 4;
+                const gap = window.innerWidth < 480 ? 5 : 8;
+                const cardSize = (containerWidth - (gap * (columns - 1))) / columns;
+                
+                cards.forEach(card => {
+                    card.style.width = `${cardSize}px`;
+                });
+            }
+        }
+        
+        // Appeler la fonction au chargement et au redimensionnement
+        window.addEventListener('load', adjustCardSize);
+        window.addEventListener('resize', adjustCardSize);
+    </script>
+</body>
+</html>
